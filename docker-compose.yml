@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGODB_URI=${MONGODB_URI:-mongodb://mongodb:27017/zynthera}
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+      - CLIENT_URL=${CLIENT_URL:-http://localhost:5173}
+      - NODE_ENV=production
+      - AI_ENGINE_URL=http://ai-engine:8001
+      - AI_ENGINE_INTERNAL_TOKEN=${AI_ENGINE_INTERNAL_TOKEN}
+      - CHROMA_URL=${CHROMA_URL:-http://chroma:8000}
+      - UPLOADS_DIR=/app/uploads
+    restart: always
+    depends_on:
+      - mongodb
+      - ai-engine
+      - chroma
+
+  ai-engine:
+    build: ./ai_backend
+    ports:
+      - "8001:8001"
+    environment:
+      - MONGODB_URI=${AI_MONGODB_URI:-${MONGODB_URI}}
+      - MONGODB_DB=${AI_MONGODB_DB:-zynthera}
+      - INTERNAL_TOKEN=${AI_ENGINE_INTERNAL_TOKEN}
+    restart: always
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: always
+    volumes:
+      - redis_data:/data
+
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    restart: always
+    volumes:
+      - mongodb_data:/data/db
+
+  chroma:
+    image: chromadb/chroma:latest
+    ports:
+      - "8000:8000"
+    restart: always
+    volumes:
+      - chroma_data:/chroma/chroma
+
+  frontend:
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      - VITE_API_URL=http://localhost:5000/api/v1
+    restart: always
+    depends_on:
+      - backend
+
+volumes:
+  mongodb_data:
+  chroma_data:
+  redis_data:

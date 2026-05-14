@@ -1,0 +1,432 @@
+{
+  "emotion_keywords": {
+    "sadness": ["heartbroken", "miserable", "tearful", "unhappy", "sorrow", "grief"],
+    "fear": ["nervous", "on edge", "terrified", "frightened", "apprehensive"],
+    "loneliness": ["left out", "nobody cares", "abandoned", "forsaken", "solitary"],
+    "hopelessness": ["no future", "can't fix this", "despair", "bleak", "pessimistic"],
+    "calm": ["okay", "fine", "peaceful", "relaxed", "serene", "tranquil"],
+    "anger": ["furious", "irritated", "annoyed", "outraged", "resentful"],
+    "joy": ["excited", "grateful", "happy", "delighted", "cheerful"],
+    "guilt": ["ashamed", "remorseful", "regretful", "sorry", "responsible"]
+  },
+  "emergency_responses": [
+    "I’m really sorry you’re feeling this way. If you might hurt yourself, please contact your local emergency number right now or reach out to someone you trust. If you’re in the US, you can call/text 988.",
+    "Your safety matters most. If you’re in immediate danger, call emergency services now. If possible, stay with a trusted person while you get support."
+  ],
+  "intents": [
+    {
+      "intent": "greeting",
+      "examples": [
+        "hi", "hello", "hey", "good morning", "good evening", "hi there", "hello assistant", "hey mindcare", "yo", "how are you",
+        "what's up", "hiya", "hey buddy", "hello friend", "good afternoon", "hey can we talk", "hi i need to talk", "hello i feel low",
+        "hey i feel anxious", "hi i am stressed", "hey i need support", "hello can you help", "hi are you there", "hey there", "good day",
+        "hello again", "hey again", "hi mindcare ai", "hello zynthera", "hey zynthera", "is anyone there", "can you hear me"
+      ],
+      "responses": [
+        "Hi, I’m here with you. What’s on your mind today?",
+        "Hello. I’m glad you reached out—how are you feeling right now?",
+        "Hey. Want to share what’s been going on lately?"
+      ],
+      "coping_strategies": ["3 slow breaths", "Name one emotion you feel", "Small next step planning"]
+    },
+    {
+      "intent": "stress",
+      "examples": [
+        "help me relax", "breathing exercises", "how to relax", "relaxation tips",
+        "i need to relax", "teach me how to relax", "give me some relaxation techniques",
+        "i want to feel relaxed", "can you help me calm down", "i need to de-stress",
+        "i feel stressed", "i am under pressure", "too much workload", "everything is overwhelming", "i can't handle this", "i am stressed out",
+        "i feel tense", "my head hurts from stress", "i have too many responsibilities", "i feel burnt out", "work is stressing me",
+        "study is stressing me", "deadline pressure", "i feel exhausted and stressed", "i am overwhelmed", "i feel pressured", "so many tasks",
+        "stress is killing me", "i am not coping", "i need to relax", "i feel stressed today", "i feel stressed all the time", "my body feels tense",
+        "i can't relax", "i am mentally drained", "i feel like i'm drowning", "too much going on", "i need help with stress", "how do i reduce stress",
+        "i want stress relief", "everything is too much", "i'm cracking under pressure"
+      ],
+      "responses": [
+        "I’m sorry you’re feeling stressed. Want to try a quick reset—inhale 4, hold 4, exhale 6—just for three rounds?",
+        "That sounds like a lot. What’s the biggest pressure point right now—time, expectations, or uncertainty?",
+        "Stress can pile up fast. Would a short plan for the next 30 minutes help, or a calming exercise first?"
+      ],
+      "coping_strategies": ["Box breathing", "5-4-3-2-1 grounding", "Break task into 1-step actions", "Progressive muscle relaxation"]
+    },
+    {
+      "intent": "anxiety",
+      "examples": [
+        "i feel anxious", "i am worried", "my anxiety is bad", "i can't stop overthinking", "i feel nervous", "i am scared", "i feel on edge",
+        "i have anxiety attacks", "i worry about everything", "i feel unsafe", "my heart is racing", "i can't calm down",
+        "i keep thinking something bad will happen", "i feel anxious at night", "anxiety is ruining my life", "i keep panicking", "i feel shaky",
+        "my chest feels tight", "i need help with anxiety", "how to stop anxiety", "i feel anxious today", "i'm stressed and anxious",
+        "i can't breathe properly", "i feel dizzy from anxiety", "i keep worrying", "i feel trapped", "i can't relax due to anxiety",
+        "i fear the worst", "my thoughts won't stop", "i feel anxious all the time", "i have a pit in my stomach", "i'm so restless"
+      ],
+      "responses": [
+        "Anxiety can feel intense. Would you like a quick grounding exercise or to talk through what’s triggering it?",
+        "I hear you. Let’s slow things down: name 5 things you can see, 4 you can feel, 3 you can hear, 2 you can smell, 1 you can taste.",
+        "That sounds uncomfortable. What’s the main worry looping in your mind right now?"
+      ],
+      "coping_strategies": ["5-4-3-2-1 grounding", "4-7-8 breathing", "Reality-check questions", "Muscle relaxation"]
+    },
+    {
+      "intent": "depression",
+      "examples": [
+        "i feel depressed", "i feel empty", "nothing makes me happy", "i have no energy", "i don't want to do anything", "i feel hopeless",
+        "i feel numb", "i can't get out of bed", "i feel worthless", "i hate myself", "i feel like a burden", "i lost interest in everything",
+        "i am tired of life", "i feel sad every day", "i feel down", "i feel low", "i can't focus", "i feel unmotivated", "i feel lonely and depressed",
+        "i can't stop crying", "i feel depressed today", "depression is getting worse", "i feel stuck", "i feel like giving up", "i feel nothing",
+        "i don't enjoy things", "i feel heavy", "i feel miserable", "i feel overwhelmed and sad", "i need help with depression", "i'm in a dark place", "life feels pointless"
+      ],
+      "responses": [
+        "I’m really sorry you’re feeling this heavy. What’s been the hardest part of the day so far?",
+        "Thanks for telling me. We can take this gently—what’s one tiny thing that feels doable right now?",
+        "Feeling low can be exhausting. Do you want support making a small plan or just space to talk?"
+      ],
+      "coping_strategies": ["Behavioral activation: one small action", "Self-compassion check-in", "Reach out to a trusted person", "Basic routine reset"]
+    },
+    {
+      "intent": "loneliness",
+      "examples": [
+        "i feel lonely", "i feel alone", "no one understands me", "i have nobody", "i feel isolated", "i have no friends", "i feel disconnected",
+        "i feel left out", "nobody cares", "i want someone to talk to", "i feel lonely at night", "i am alone all day", "i miss people",
+        "i feel lonely today", "i feel invisible", "i feel unwanted", "i have no support", "i feel rejected", "i feel like an outsider",
+        "i am lonely and sad", "i have no one to turn to", "i'm so isolated", "nobody loves me", "i'm all alone in this world",
+        "i feel like nobody sees me", "i'm lonely even when with others", "i wish i had a friend", "i feel so lonely right now",
+        "it's hard being alone", "loneliness is eating me up"
+      ],
+      "responses": [
+        "Loneliness can be a very heavy feeling. I'm here to listen. What's been on your mind?",
+        "I'm sorry you're feeling isolated. Even if it doesn't feel like it, you're not alone in having these feelings.",
+        "It takes courage to admit you're feeling lonely. Would you like to talk about what makes you feel this way?"
+      ],
+      "coping_strategies": ["Reach out to one person", "Join a community group", "Listen to a podcast", "Practice self-connection"]
+    },
+    {
+      "intent": "panic_attack",
+      "examples": [
+        "i am having a panic attack", "i can't breathe", "my heart is pounding", "i feel like i'm dying", "i am panicking",
+        "i'm losing control", "everything is spinning", "i feel detached from reality", "i'm shaking uncontrollably", "i feel like i'm choking",
+        "chest pain and panic", "i can't catch my breath", "sudden intense fear", "i'm going crazy", "i feel like i'm going to faint",
+        "my hands are numb", "i'm sweating and panicking", "i feel a sense of impending doom", "i'm having a panic attack right now",
+        "help me i'm panicking", "i can't stop shaking", "my vision is blurry and i'm scared", "i feel like the walls are closing in",
+        "i'm terrified for no reason", "i can't think straight", "my heart won't stop racing", "i feel lightheaded and panicky",
+        "i'm having trouble swallowing", "i feel cold and shaky", "panic is taking over"
+      ],
+      "responses": [
+        "You are safe. This feeling is intense but it will pass. Let's focus on your breath: breathe in slowly... and out slowly.",
+        "I'm here with you. Try to find 5 things you can see right now. Focus on them one by one.",
+        "Your body is in survival mode, but you are not in danger. Breathe with me. In for 4, hold for 4, out for 4."
+      ],
+      "coping_strategies": ["Box breathing", "5-4-3-2-1 grounding", "Splash cold water on face", "Remind yourself: 'This is temporary'"]
+    },
+    {
+      "intent": "sleep_issue",
+      "examples": [
+        "i can't sleep", "i have insomnia", "i keep waking up at night", "i feel tired but can't sleep", "my mind won't stop racing at night",
+        "i have nightmares", "i sleep too much", "i feel exhausted all the time", "i can't fall asleep", "i'm always tired",
+        "my sleep schedule is messed up", "i wake up feeling unrefreshed", "i struggle to get out of bed", "i'm tossing and turning",
+        "i haven't slept in days", "i feel like a zombie", "sleep is impossible", "i'm worried about my sleep", "i have trouble staying asleep",
+        "i feel sleepy during the day", "i'm addicted to sleeping pills", "i can't relax enough to sleep", "my thoughts keep me awake",
+        "i wake up too early", "i have restless legs at night", "i feel fatigued", "i can't focus because of no sleep",
+        "i'm dreading going to bed", "i wake up in a sweat", "i feel drained from lack of sleep"
+      ],
+      "responses": [
+        "Sleep issues can be so draining. Have you tried a wind-down routine before bed?",
+        "It's frustrating when you can't get the rest you need. Would you like some tips for sleep hygiene?",
+        "A racing mind is a common sleep-stealer. Shall we try a relaxation exercise to help you settle?"
+      ],
+      "coping_strategies": ["No screens 1 hour before bed", "Progressive muscle relaxation", "Write down worries before bed", "Maintain a consistent sleep schedule"]
+    },
+    {
+      "intent": "motivation",
+      "examples": [
+        "give me motivation", "i need motivation", "motivation please", "help me get motivated",
+        "i need some motivation", "can you motivate me", "i need a boost of motivation",
+        "i'm feeling unmotivated", "give me some encouragement", "i need a push",
+        "i have no motivation", "i can't get started", "i feel lazy", "i don't care about anything", "i've lost my drive",
+        "i'm procrastinating everything", "i feel stuck in a rut", "i can't find the energy to work", "nothing inspires me anymore",
+        "i feel like a failure because i'm not productive", "i've given up on my goals", "i'm just going through the motions",
+        "i can't focus on my tasks", "i'm overwhelmed by what i need to do", "i feel like i'm wasting my life", "i have no ambition",
+        "i'm struggling to do basic things", "i feel uninspired", "i can't see the point in trying", "i'm bored with everything",
+        "i feel like i'm stuck in place", "i'm lacking discipline", "i want to be productive but i can't", "i'm losing interest in my hobbies",
+        "i feel like i'm falling behind", "i'm just so tired of trying", "i need a boost", "i'm struggling to stay focused",
+        "i feel like i'm failing at life", "i'm so unmotivated today"
+      ],
+      "responses": [
+        "It's okay to have low-energy days. What's one tiny thing you could do in the next five minutes?",
+        "Motivation often follows action, not the other way around. What if we just focused on starting one small task?",
+        "You're not lazy; you might just be overwhelmed or burnt out. How about we break things down into smaller steps?"
+      ],
+      "coping_strategies": ["The 5-minute rule", "Break tasks into tiny steps", "Celebrate small wins", "Identify your 'why'"]
+    },
+    {
+      "intent": "self_esteem",
+      "examples": [
+        "i hate myself", "i'm not good enough", "i feel worthless", "i'm a failure", "i'm ugly", "no one likes me",
+        "i'm so stupid", "i'll never succeed", "i'm a burden to everyone", "i wish i was someone else", "i'm always messing up",
+        "i don't deserve happiness", "i'm ashamed of who i am", "i feel inferior to everyone", "i'm so insecure",
+        "i can't do anything right", "i'm a disappointment", "i hate my body", "i'm so weak", "i'm a loser",
+        "i feel like i don't matter", "i'm constantly judging myself", "i'm my own worst enemy", "i feel like a fraud",
+        "i'm not worthy of love", "i'm so pathetic", "i wish i was better", "i'm failing at everything",
+        "i'm so embarrassed by myself", "i feel like a total failure"
+      ],
+      "responses": [
+        "I'm sorry you're being so hard on yourself. If a friend said these things about themselves, what would you say to them?",
+        "You're carrying a lot of self-criticism. Let's try to find one thing—even something small—that you can appreciate about yourself today.",
+        "It's painful to feel this way. Remember that your thoughts aren't always facts. You have value just as you are."
+      ],
+      "coping_strategies": ["Practice self-compassion", "Challenge negative thoughts", "List 3 strengths", "Affirmations"]
+    },
+    {
+      "intent": "relationship_problem",
+      "examples": [
+        "i'm having trouble with my partner", "we keep fighting", "i think we're breaking up", "my heart is broken",
+        "i feel lonely in my relationship", "my partner doesn't understand me", "we have communication issues",
+        "i'm struggling with a breakup", "i feel betrayed", "my relationship is toxic", "i'm worried about my marriage",
+        "we've lost the spark", "i don't trust my partner anymore", "i feel neglected", "my partner is being distant",
+        "we can't agree on anything", "i'm feeling pressured in my relationship", "i'm scared of being alone",
+        "i miss my ex so much", "i'm struggling to move on", "my partner is hurting me emotionally",
+        "i feel trapped in my relationship", "i'm jealous and it's ruining things", "we're always arguing",
+        "i feel like i'm not enough for them", "i'm worried they're cheating", "i feel like i'm losing them",
+        "relationship stress is killing me", "i'm so unhappy in my relationship", "i don't know if we should stay together"
+      ],
+      "responses": [
+        "Relationship issues can be deeply painful. How are you taking care of yourself amidst all this?",
+        "Communication can be so difficult sometimes. What's the main thing you wish your partner understood?",
+        "It's hard when things feel uncertain with someone you care about. Would you like to talk about what's been happening?"
+      ],
+      "coping_strategies": ["Practice 'I' statements", "Set healthy boundaries", "Focus on self-care", "Reflect on your needs"]
+    },
+    {
+      "intent": "work_stress",
+      "examples": [
+        "i hate my job", "work is so stressful", "my boss is a nightmare", "i'm burnt out at work", "i have too much work",
+        "i'm worried about losing my job", "i feel undervalued at work", "my colleagues are difficult", "i'm struggling with my workload",
+        "i dread going to work", "i'm working too many hours", "i feel stuck in my career", "work-life balance is non-existent",
+        "i'm feeling pressured at work", "i'm failing at my job", "i'm so stressed about this project", "i'm losing my mind at work",
+        "work is affecting my health", "i'm underpaid and overworked", "i'm so tired of my job", "i want to quit my job",
+        "i'm struggling to meet deadlines", "i feel like i'm not good at what i do", "work is taking over my life",
+        "i'm so anxious about work tomorrow", "i'm feeling overwhelmed by responsibilities", "my work environment is toxic",
+        "i'm struggling with office politics", "i feel like a failure at work", "work stress is making me depressed"
+      ],
+      "responses": [
+        "Work can be a major source of stress. How do you usually try to switch off after the day is done?",
+        "Burnout is a real concern when you're under this much pressure. Are there any tasks you could delegate or postpone?",
+        "It's tough when you feel overwhelmed by work. Let's think about one small way you could make your workday a bit easier."
+      ],
+      "coping_strategies": ["Set work-life boundaries", "Take regular breaks", "Prioritize tasks", "Talk to a supervisor"]
+    },
+    {
+      "intent": "study_stress",
+      "examples": [
+        "i'm so stressed about exams", "i can't study", "i'm failing my classes", "i have too much homework",
+        "i'm worried about my grades", "i feel like i'm not smart enough", "i'm struggling with university",
+        "school is so overwhelming", "i have a big presentation and i'm scared", "i'm procrastinating on my essay",
+        "i feel pressured by my parents to succeed", "i'm burnt out from studying", "i can't focus on my work",
+        "i'm falling behind in school", "i'm so anxious about my future", "i feel like a failure as a student",
+        "i'm struggling with this subject", "i have no motivation to study", "i'm so tired of school",
+        "i'm worried i won't graduate", "i'm feeling overwhelmed by exams", "i'm so stressed about college",
+        "i'm failing everything", "i can't keep up with the workload", "i'm so anxious about my results",
+        "i feel like i'm drowning in assignments", "i'm struggling to balance school and life",
+        "i'm so stressed about my finals", "i'm failing my degree", "study stress is making me sick"
+      ],
+      "responses": [
+        "Academic pressure can be so intense. Remember that your grades don't define your worth.",
+        "It's hard to focus when you're this stressed. Shall we try a study technique like Pomodoro to break it down?",
+        "You're doing your best, and that's what matters. What's the one assignment that's weighing on you the most right now?"
+      ],
+      "coping_strategies": ["Pomodoro technique", "Break study into small chunks", "Regular study breaks", "Ask for help from a tutor"]
+    },
+    {
+      "intent": "gratitude",
+      "examples": [
+        "i feel grateful", "i'm so lucky", "thank you for everything", "i'm happy today", "life is good",
+        "i'm thankful for my friends", "i appreciate your help", "i'm feeling positive", "i'm so blessed",
+        "i had a great day", "i'm feeling good about myself", "i'm grateful for my health", "i'm so happy right now",
+        "i appreciate the small things", "i'm feeling content", "i'm so thankful for my family",
+        "i'm glad i reached out", "i'm feeling hopeful", "i'm so lucky to have support", "i'm feeling wonderful",
+        "i'm so grateful for this moment", "i'm feeling at peace", "i'm so happy with my progress",
+        "i'm thankful for another day", "i'm feeling inspired", "i'm so glad things are getting better",
+        "i'm feeling appreciative", "i'm so lucky to be alive", "i'm feeling joyous", "i'm so grateful for you"
+      ],
+      "responses": [
+        "It's wonderful to hear you're feeling grateful. What's one thing that made your day special?",
+        "I'm so glad you're having a positive moment. Cultivating gratitude can be so powerful for our well-being.",
+        "That's great! It's important to celebrate these moments of joy and appreciation. What are you most thankful for today?"
+      ],
+      "coping_strategies": ["Keep a gratitude journal", "Share your gratitude with someone", "Savor the positive moment", "Practice mindful appreciation"]
+    },
+    {
+      "intent": "goodbye",
+      "examples": [
+        "bye", "goodbye", "see you later", "i'm going now", "talk to you soon", "thanks for the help, bye",
+        "i have to go", "catch you later", "goodnight", "bye for now", "i'm done for today", "see ya",
+        "thanks and goodbye", "i'll talk to you another time", "bye bye", "later", "i'm leaving",
+        "have a good day", "have a good night", "take care", "bye assistant", "bye zynthera",
+        "i'm heading out", "i'm logging off", "until next time", "peace out", "ciao", "adieu",
+        "i'm off now", "thanks, talk later"
+      ],
+      "responses": [
+        "Goodbye! Take care of yourself, and I'm here whenever you need to talk again.",
+        "See you later. Remember to be kind to yourself today.",
+        "Bye for now. I'm glad we could talk. Have a peaceful day."
+      ],
+      "coping_strategies": ["Take a deep breath before you go", "Plan one self-care activity", "Remind yourself you're doing okay"]
+    },
+    {
+      "intent": "emergency",
+      "examples": [
+        "i need help now", "it's an emergency", "someone is hurting me", "i'm in danger", "i need a doctor",
+        "call an ambulance", "i'm being attacked", "i've been raped", "i'm bleeding", "i've taken too many pills",
+        "i'm having a medical emergency", "i'm scared for my life", "please help me immediately", "i'm in trouble",
+        "i've been injured", "i'm having a heart attack", "i can't stop the bleeding", "someone is following me",
+        "i'm trapped", "i'm in an abusive situation", "i need to escape", "i'm being threatened",
+        "i've been poisoned", "i'm having a severe allergic reaction", "i can't breathe and it's an emergency",
+        "i'm in a crisis", "i need emergency services", "help me please", "i'm so scared something bad is happening",
+        "it's urgent help"
+      ],
+      "responses": [
+        "I am an AI and cannot call emergency services for you. Please dial your local emergency number (like 911 or 999) immediately.",
+        "You are in a serious situation. Please reach out to emergency services or someone nearby who can help you right now.",
+        "Your safety is the priority. Please stop talking to me and call for emergency help immediately."
+      ],
+      "coping_strategies": ["Call emergency services", "Contact a trusted person", "Go to the nearest hospital", "Find a safe place"]
+    },
+    {
+      "intent": "suicidal_thoughts",
+      "examples": [
+        "i want to kill myself", "i want to die", "i'm going to end my life", "i have a plan to kill myself",
+        "i don't want to live anymore", "everyone would be better off without me", "i'm going to commit suicide",
+        "i've already started hurting myself", "i have the pills ready", "i'm going to jump", "i want to end it all",
+        "i'm suicidal", "i can't take the pain anymore", "i want to fall asleep and never wake up",
+        "i'm planning my suicide", "i've written a suicide note", "i'm going to hang myself", "i want to disappear forever",
+        "life is not worth living", "i'm at the end of my rope", "i'm going to kill myself tonight",
+        "i want to die right now", "there's no hope for me", "i'm giving up on life", "i'm going to end my misery",
+        "i want to stop existing", "i'm going to take my own life", "i can't go on like this",
+        "i'm thinking about suicide", "i want to die and i mean it"
+      ],
+      "responses": [
+        "I’m really sorry you’re feeling this way. Please reach out to a crisis line or emergency services right now. You are not alone and help is available.",
+        "Your life matters. Please talk to someone who can support you, like a crisis counselor or a trusted friend. You can call 988 in the US.",
+        "I'm concerned about your safety. Please contact emergency services or a suicide prevention hotline immediately. There is hope and help for you."
+      ],
+      "coping_strategies": ["Call a suicide hotline", "Go to the ER", "Talk to a mental health professional", "Reach out to a trusted person"]
+    },
+    {
+      "intent": "grief",
+      "examples": [
+        "i lost someone i love", "i'm grieving", "my friend died", "i miss my mom so much", "i can't believe they're gone",
+        "i'm struggling with death", "i feel so sad about the loss", "my pet died and i'm heartbroken",
+        "i'm going through a bereavement", "i'm so empty without them", "i can't stop crying about my loss",
+        "everything reminds me of them", "i'm struggling to move on after the funeral", "it's so hard without them",
+        "i'm grieving the loss of my partner", "i feel so alone after they died", "i wish i could see them one last time",
+        "the pain of loss is unbearable", "i'm struggling with my grief", "i feel so lost without them",
+        "i'm grieving a loss", "my life has changed forever", "i'm so sad they're gone", "i miss them every day",
+        "grief is overwhelming me", "i'm struggling to cope with death", "i feel so much pain from this loss",
+        "i'm heartbroken over the death of my loved one", "i'm grieving and i need help", "it's so hard to say goodbye"
+      ],
+      "responses": [
+        "I'm so sorry for your loss. Grief is a deeply personal and difficult journey. How are you holding up today?",
+        "Losing someone you care about is incredibly hard. It's okay to feel whatever you're feeling right now.",
+        "There's no right way to grieve. Be gentle with yourself as you navigate this painful time. Would you like to share a memory of them?"
+      ],
+      "coping_strategies": ["Allow yourself to feel the pain", "Talk about your loss", "Create a memorial", "Practice self-care during grief"]
+    },
+    {
+      "intent": "body_image",
+      "examples": [
+        "i hate how i look", "i'm so fat", "i want to lose weight fast", "i'm ugly and no one will love me",
+        "i'm ashamed of my body", "i'm obsessed with my weight", "i have an eating disorder", "i keep binging and purging",
+        "i'm starving myself", "i hate my reflection", "i'm so insecure about my appearance", "i feel disgusting",
+        "i'm always comparing myself to others", "i wish i was thinner", "i'm so unhappy with my body",
+        "i'm struggling with body dysmorphia", "i feel like a monster", "i'm so embarrassed by my looks",
+        "i want to change everything about myself", "i'm so critical of my body", "i'm terrified of gaining weight",
+        "i'm obsessed with my skin", "i hate my face", "i'm so insecure about my size", "i feel like i'm not pretty enough",
+        "i'm struggling with my relationship with food", "i'm so unhappy with my weight", "i hate my body so much",
+        "i'm constantly checking my reflection", "i feel so judged for my looks"
+      ],
+      "responses": [
+        "I'm sorry you're feeling this way about your body. Remember that your worth isn't defined by your appearance.",
+        "It's hard when we're so critical of ourselves. Shall we try to focus on what your body does for you, rather than how it looks?",
+        "You deserve to feel comfortable in your own skin. Would you like to talk about what's making you feel this way today?"
+      ],
+      "coping_strategies": ["Practice body neutrality", "Avoid comparing yourself to others", "Focus on health, not weight", "Limit social media use"]
+    },
+    {
+      "intent": "trauma",
+      "examples": [
+        "i've been through something terrible", "i have ptsd", "i keep having flashbacks", "i'm struggling with trauma",
+        "i was abused as a child", "i've experienced something traumatic", "i can't forget what happened",
+        "i feel jumpy and on edge all the time", "i have nightmares about the past", "i'm struggling to feel safe",
+        "i've been victimized", "i'm haunted by my memories", "i feel detached from myself", "i'm struggling with the aftermath of trauma",
+        "i can't trust anyone after what happened", "i feel broken because of my past", "i'm struggling with ptsd symptoms",
+        "i've been through a lot of pain", "i'm haunted by the past", "i feel like i'm stuck in my trauma",
+        "i'm struggling to move on from what happened", "i feel so much shame about my past", "i'm always looking over my shoulder",
+        "i feel like i'm always in danger", "i'm struggling with my mental health after trauma", "i feel so much pain from my past",
+        "i'm struggling to feel normal after what happened", "i feel so much fear from my trauma", "i'm haunted by memories of abuse",
+        "i'm struggling with trauma and i need help"
+      ],
+      "responses": [
+        "I'm so sorry you've been through such a difficult experience. It takes a lot of strength to talk about trauma.",
+        "Flashbacks and nightmares can be incredibly distressing. You're not alone, and your feelings are valid.",
+        "Healing from trauma takes time and patience. Be gentle with yourself as you navigate this journey. Would you like to talk about how you're feeling right now?"
+      ],
+      "coping_strategies": ["Practice grounding techniques", "Seek professional trauma therapy", "Create a safety plan", "Identify triggers"]
+    },
+    {
+      "intent": "anger",
+      "examples": [
+        "i'm so angry", "i want to hit something", "i'm furious", "i hate everyone", "i'm so irritated",
+        "i'm losing my temper", "i'm so mad right now", "i can't stop being angry", "i'm feeling resentful",
+        "i'm so pissed off", "i want to scream", "i'm boiling with rage", "i'm so annoyed with everything",
+        "i'm having trouble controlling my anger", "i'm so frustrated", "i feel like i'm going to explode",
+        "i'm so angry at myself", "i'm so angry at my partner", "i'm so angry at the world", "i'm so angry about what happened",
+        "i'm feeling so much rage", "i'm so mad i can't think straight", "i'm so angry i could cry",
+        "i'm struggling with my temper", "i'm so angry and it's ruining my life", "i'm so angry all the time",
+        "i feel like i'm always on the verge of an outburst", "i'm so angry i'm shaking", "i'm so mad at my boss",
+        "i'm so angry and i don't know why"
+      ],
+      "responses": [
+        "It's okay to feel angry. Anger is a natural response to feeling hurt or unfairly treated. What's the main thing that's making you feel this way?",
+        "I can hear how frustrated you are. Shall we try some deep breathing to help you find a bit of calm?",
+        "Anger can be a very powerful emotion. Would you like to talk about what's behind the anger you're feeling right now?"
+      ],
+      "coping_strategies": ["Take a 'time out'", "Practice deep breathing", "Use 'I' statements to express feelings", "Find a healthy physical outlet for anger"]
+    },
+    {
+      "intent": "neutral",
+      "examples": [
+        "tell me more", "okay", "i see", "i understand", "go on", "really", "that's interesting",
+        "i'm not sure", "maybe", "i don't know", "can you explain", "what do you mean",
+        "how does that work", "is that so", "wow", "oh", "ah", "i'm listening",
+        "keep talking", "what else", "tell me about yourself", "who are you",
+        "what can you do", "help me", "i need advice", "what should i do"
+      ],
+      "responses": [
+        "I'm here with you. What else would you like to talk about?",
+        "I'm listening. Can you tell me more about what's on your mind?",
+        "I understand. Is there anything specific you'd like to explore today?"
+      ],
+      "coping_strategies": ["Reflect on one positive thing today", "Take a slow breath", "Notice one thing in your environment"]
+    },
+    {
+      "intent": "social_anxiety",
+      "examples": [
+        "i'm scared of people", "i have social anxiety", "i'm terrified of being judged", "i can't talk to anyone",
+        "i'm so shy it's a problem", "i dread social situations", "i'm worried everyone is looking at me",
+        "i feel like i'm always saying the wrong thing", "i'm so anxious about meeting new people",
+        "i have a phobia of being in public", "i'm terrified of public speaking", "i feel so awkward in social settings",
+        "i'm worried everyone thinks i'm weird", "i'm so anxious about going to a party", "i feel like i don't fit in",
+        "i'm scared of making a fool of myself", "i feel so self-conscious around others", "i'm struggling with social phobia",
+        "i'm so anxious about my social life", "i feel like i'm invisible in social situations", "i'm terrified of being the center of attention",
+        "i'm so anxious about talking on the phone", "i feel like i'm being judged by everyone", "i'm so anxious about my social skills",
+        "i feel like i'm failing at socializing", "i'm so anxious about my social interactions", "i feel like i'm not good enough for others",
+        "i'm so anxious about my social anxiety", "i feel like i'm always being watched", "i'm so anxious about being seen"
+      ],
+      "responses": [
+        "Social anxiety can feel so isolating. It's okay to feel nervous around others. What's the most difficult part for you?",
+        "I hear you. Many people struggle with feeling judged. Shall we try a small step, like focusing on one person at a time?",
+        "It's brave to admit you're struggling with this. Your worth isn't determined by how others see you. Would you like to talk about what makes you feel most anxious?"
+      ],
+      "coping_strategies": ["Practice social skills in small steps", "Challenge negative social thoughts", "Focus on the conversation, not yourself", "Prepare for social situations in advance"]
+    }
+  ]
+}
